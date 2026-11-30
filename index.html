@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4338ca" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DID JDID" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>DID JDID - FAMILLIARE</title>
+
+  <!-- Dynamic PWA Manifest Link -->
+  <link id="pwaManifestLink" rel="manifest" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+            latin: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
+          },
+          boxShadow: {
+            apk: '0 24px 60px -15px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.06)',
+            soft: '0 6px 20px -6px rgba(15, 23, 42, 0.08)',
+            nav: '0 -8px 25px -8px rgba(15, 23, 42, 0.1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #e0e7ff 0%, #f1f5f9 45%, #e2e8f0 100%);
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Native APK Haptic Press Feel */
+    .apk-press {
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .apk-press:active {
+      transform: scale(0.96);
+    }
+
+    /* Smooth Tab Slide-Fade */
+    @keyframes tabEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-tab {
+      animation: tabEnter 0.22s ease-out forwards;
+    }
+
+    /* Custom Slim Scrollbar inside App Shell */
+    .app-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .app-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-5 sm:px-4">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-[380px] pointer-events-none"></div>
+
+  <!-- ==================== APK MOBILE SHELL ==================== -->
+  <div
+    id="apkShell"
+    class="relative w-full h-[100dvh] sm:h-[844px] sm:max-w-[430px] bg-slate-50 sm:rounded-[2.75rem] sm:border-[8px] sm:border-slate-900 shadow-apk flex flex-col overflow-hidden"
+  >
+    <!-- Simulated Android/iOS Status Bar -->
+    <div class="bg-indigo-700 text-white px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-latin font-semibold select-none shrink-0">
+      <div class="flex items-center gap-1.5">
+        <span id="statusClock" class="tabular-nums">12:00</span>
+        <span class="px-1.5 py-0.2 rounded bg-white/15 text-[9px] font-bold tracking-wider">APK</span>
+      </div>
+      <!-- Subtle Phone Notch Pill on Desktop -->
+      <div class="hidden sm:block w-20 h-3.5 bg-slate-950/80 rounded-full"></div>
+      <div class="flex items-center gap-1.5">
+        <!-- Wi-Fi & Battery SVG Icons -->
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/>
+        </svg>
+        <div class="flex items-center gap-0.5">
+          <span class="text-[10px]">100%</span>
+          <div class="w-5 h-2.5 border border-white/80 rounded-[3px] p-[1px] flex items-center">
+            <div class="w-full h-full bg-emerald-400 rounded-[1px]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- App Top Header -->
+    <header class="bg-gradient-to-l from-indigo-700 via-indigo-600 to-violet-700 text-white px-4 pt-2 pb-3.5 shadow-md shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Inline SVG App Logo + Name -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center shadow-inner shrink-0">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+              <rect x="3" y="4" width="26" height="24" rx="7" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M9 12H23M9 17H18M9 22H14" stroke="#A5F3FC" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="22.5" cy="20.5" r="3.5" fill="#34D399"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-latin font-extrabold text-sm tracking-tight leading-tight">
+              DID JDID - FAMILLIARE
+            </h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="autoSaveBadge" class="px-1.5 py-0.2 rounded-md bg-emerald-400/20 border border-emerald-300/30 text-[10px] font-bold text-emerald-100">
+                محفوظ تلقائياً ✓
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Install APK / PWA Button + Wipe Reset -->
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="openInstallModal()"
+            title="تثبيت التطبيق على الهاتف (APK / PWA)"
+            class="apk-press px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold flex items-center gap-1 shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            <span>تثبيت</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openFactoryResetModal()"
+            title="مسح الكل / Réinitialiser"
+            class="apk-press p-2 rounded-xl bg-white/15 hover:bg-rose-500/80 text-white transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Mode Switcher Pill -->
+      <div class="mt-3 grid grid-cols-2 gap-1.5 bg-indigo-950/40 p-1 rounded-2xl border border-white/15">
+        <button
+          id="btnModeStudent"
+          type="button"
+          onclick="setAppMode('student')"
+          class="apk-press py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5"
+        >
+          <span>🎓</span>
+          <span>وضع التلميذ <span class="font-latin text-[10px] opacity-80">(Élève)</span></span>
+        </button>
+
+        <button
+          id="btnModePresident"
+          type="button"
+          onclick="requestPresidentMode()"
+          class="apk-press py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5"
+        >
+          <span id="presLockIcon">🔒</span>
+          <span>وضع الرئيس <span class="font-latin text-[10px] opacity-80">(Président)</span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCROLLABLE SCREEN BODY ==================== -->
+    <main id="appMainScroll" class="flex-1 overflow-y-auto app-scroll px-3.5 py-4 space-y-4">
+
+      <!-- ============================================================ -->
+      <!-- 1. STUDENT MODE (وضع التلميذ)                                -->
+      <!-- ============================================================ -->
+      <section id="studentModeRoot" class="space-y-4">
+
+        <!-- A. STRICT ACCESS GATE (بوابة الدخول بالكود وموافقة الرئيس) -->
+        <div id="studentAccessGate" class="animate-tab space-y-4 py-2">
+          <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-soft text-center space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-indigo-50 border-2 border-indigo-100 flex items-center justify-center text-3xl">
+              🔐
+            </div>
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">بوابة دخول التلميذ</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                لا يمكن الدخول إلا برمز الدخول الخاص <span class="font-latin font-bold text-indigo-600">(Code d'accès)</span> وموافقة الرئيس.
+              </p>
+            </div>
+
+            <!-- Empty Database Guidance Box (Shown when 0 students exist) -->
+            <div id="noStudentsNotice" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-right space-y-2.5">
+              <div class="flex items-start gap-2">
+                <span class="text-lg">📭</span>
+                <div class="text-xs text-amber-900 leading-relaxed">
+                  <strong class="block font-extrabold">التطبيق فارغ حالياً (لا يوجد أي تلميذ مسجل).</strong>
+                  يمكنك إرسال طلب تسجيل أسفله أو الدخول إلى <strong>"وضع الرئيس"</strong> بالرمز السري الخاص بك.
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="requestPresidentMode()"
+                class="apk-press w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm"
+              >
+                فتح وضع الرئيس لإضافة تلميذ ←
+              </button>
+            </div>
+
+            <!-- Access Code Form -->
+            <form onsubmit="handleStudentGateLogin(event)" class="space-y-3 pt-1 text-right">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">
+                  رمز الدخول <span class="font-latin text-slate-400">(Code d'accès)</span>
+                </label>
+                <input
+                  id="gateAccessCodeInput"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  placeholder="أدخل الرمز الذي منحه لك الرئيس..."
+                  class="w-full rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-3 text-sm font-latin font-bold tracking-wider text-center focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <p id="gateErrorText" class="hidden text-xs font-bold text-rose-600 text-center bg-rose-50 py-2 px-3 rounded-xl border border-rose-200"></p>
+              <button
+                type="submit"
+                class="apk-press w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-md"
+              >
+                دخول إلى فضاء التلميذ
+              </button>
+            </form>
+          </div>
+
+          <!-- New Student Registration Request Card (Pending President Approval) -->
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-slate-900">📝 طلب تسجيل جديد <span class="font-latin text-[10px] text-slate-400">(Demande d'accès)</span></h3>
+              <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold">بانتظار موافقة الرئيس</span>
+            </div>
+            <form onsubmit="handleStudentRegistrationRequest(event)" class="space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <input
+                  id="reqStuName"
+                  type="text"
+                  required
+                  placeholder="اسمك الكامل..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <input
+                  id="reqStuClass"
+                  type="text"
+                  required
+                  placeholder="القسم (مثال: 6e AEP)"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <button
+                type="submit"
+                class="apk-press w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+              >
+                إرسال طلب الموافقة للرئيس
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- B. LOGGED-IN STUDENT DASHBOARD (Matches User Wireframe) -->
+        <div id="studentDashboard" class="hidden animate-tab space-y-4 pb-20">
+
+          <!-- Wireframe Top Card: <Nom d'élève> & <La classe> + Logout -->
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-xl font-extrabold shrink-0">
+                  🎒
+                </div>
+                <div class="min-w-0">
+                  <h2 id="dashStudentName" class="text-base font-extrabold text-slate-900 truncate">
+                    &lt;Nom d'élève&gt;
+                  </h2>
+                  <p id="dashStudentClass" class="text-xs font-latin font-bold text-indigo-600 truncate">
+                    &lt;La classe&gt;
+                  </p>
+                  <p id="dashStudentLoginTime" class="text-[10px] text-slate-400 mt-0.5"></p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="logoutStudent()"
+                class="apk-press px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold shrink-0"
+              >
+                خروج
+              </button>
+            </div>
+
+            <!-- 100-Point Gift Progress Bar -->
+            <div class="mt-3.5 pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between text-[11px] font-extrabold mb-1.5">
+                <span class="text-slate-700">🎁 التقدم نحو الهدية القادمة (كل 100 نقطة)</span>
+                <span id="dashGiftProgressLabel" class="font-latin text-indigo-700 tabular-nums">0 / 100</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                <div
+                  id="dashGiftProgressBar"
+                  class="h-full rounded-full bg-gradient-to-l from-amber-500 via-indigo-500 to-emerald-500 transition-all duration-500"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wireframe 6 Circular Stat Badges (الدوائر الستة كما في الرسم) -->
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft">
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <!-- Circle 1: شحال تمارين -->
+              <div class="flex flex-col items-center p-2 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <div id="circleTotalEx" class="w-14 h-14 rounded-full bg-white border-[3px] border-indigo-500 text-indigo-700 font-extrabold text-lg flex items-center justify-center shadow-xs tabular-nums">
+                  0
+                </div>
+                <span class="mt-1.5 text-[11px] font-extrabold text-slate-800 leading-tight">شحال تمارين</span>
+                <span class="text-[9px] font-latin text-slate-400">Total</span>
+              </div>
+
+              <!-- Circle 2: شحال باقية -->
+              <div class="flex flex-col items-center p-2 rounded-2xl bg-sky-50/60 border border-sky-100">
+                <div id="circleRemainingEx" class="w-14 h-14 rounded-full bg-white border-[3px] border-sky-500 text-sky-700 font-extrabold text-lg flex items-center justify-center shadow-xs tabular-nums">
+                  0
+                </div>
+                <span class="mt-1.5 text-[11px] font-extrabold text-slate-800 leading-tight">شحال باقية</span>
+                <span class="text-[9px] font-latin text-slate-400">Restants</span>
+              </div>
+
+              <!-- Circle 3: شحال مصالي -->
+              <div class="flex flex-col items-center p-2 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                <div id="circleDoneEx" class="w-14 h-14 rounded-full bg-white border-[3px] border-emerald-500 text-emerald-700 font-extrabold text-lg flex items-center justify-center shadow-xs tabular-nums">
+                  0
+                </div>
+                <span class="mt-1.5 text-[11px] font-extrabold text-slate-800 leading-tight">شحال مصالي</span>
+                <span class="text-[9px] font-latin text-slate-400">Terminés</span>
+              </div>
+
+              <!-- Circle 4: شحال مغيب (Absences count) -->
+              <div class="flex flex-col items-center p-2 rounded-2xl bg-rose-50/60 border border-rose-100">
+                <div id="circleUrgentEx" class="w-14 h-14 rounded-full bg-white border-[3px] border-rose-500 text-rose-700 font-extrabold text-lg flex items-center justify-center shadow-xs tabular-nums">
+                  0
+                </div>
+                <span class="mt-1.5 text-[11px] font-extrabold text-slate-800 leading-tight">شحال مغيب</span>
+                <span class="text-[9px] font-latin text-slate-400">Absences</span>
+              </div>
+
+              <!-- Circle 5: نمرة نقط -->
+              <div class="flex flex-col items-center p-2 rounded-2xl bg-amber-50/60 border border-amber-100">
+                <div id="circlePointsScore" class="w-14 h-14 rounded-full bg-white border-[3px] border-amber-500 text-amber-700 font-extrabold text-lg flex items-center justify-center shadow-xs tabular-nums">
+                  0
+                </div>
+                <span class="mt-1.5 text-[11px] font-extrabold text-slate-800 leading-tight">نمرة نقط</span>
+                <span class="text-[9px] font-latin text-slate-400">Points</span>
+              </div>
+
+              <!-- Circle 6: شحال من هدية -->
+              <div class="flex flex-col items-center p-2 rounded-2xl bg-purple-50/60 border border-purple-100">
+                <div id="circleGiftsCount" class="w-14 h-14 rounded-full bg-white border-[3px] border-purple-500 text-purple-700 font-extrabold text-lg flex items-center justify-center shadow-xs tabular-nums">
+                  0
+                </div>
+                <span class="mt-1.5 text-[11px] font-extrabold text-slate-800 leading-tight">شحال من هدية</span>
+                <span class="text-[9px] font-latin text-slate-400">Cadeaux</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Sub-Tab Panels -->
+          <!-- Tab 1: التمارين (Mes Exercices) -->
+          <div id="stuTabExercises" class="stu-subpanel space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-sm font-extrabold text-slate-800">📘 التمارين النشطة <span class="font-latin text-xs text-slate-400">(Mes Exercices)</span></h3>
+              <span class="text-[10px] font-bold text-slate-400">للقراءة والإنجاز فقط</span>
+            </div>
+            <div id="stuExercisesContainer" class="space-y-2.5"></div>
+            <div id="stuArchivedExercisesBox" class="pt-2 space-y-2"></div>
+          </div>
+
+          <!-- Tab 2: سجل النقاط (Historiques de point) -->
+          <div id="stuTabPoints" class="stu-subpanel hidden space-y-3">
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-2">
+                <h3 class="font-latin text-sm font-extrabold text-slate-900">
+                  Historiques de point <span class="font-sans text-xs text-slate-500">— سجل النقاط</span>
+                </h3>
+              </div>
+              <div id="stuPointsHistoryContainer" class="divide-y divide-slate-100"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: الإشعارات والغياب (Annonces & Absences) -->
+          <div id="stuTabAlerts" class="stu-subpanel hidden space-y-4">
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-2.5">
+              <h3 class="text-sm font-extrabold text-slate-900">📣 الإشعارات النشطة <span class="font-latin text-xs text-slate-400">(Annonces)</span></h3>
+              <div id="stuAnnouncementsContainer" class="space-y-2"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-2.5">
+              <h3 class="text-sm font-extrabold text-slate-900">🗓️ سجل الغياب والتأخر <span class="font-latin text-xs text-slate-400">(Absences)</span></h3>
+              <div id="stuAbsencesContainer" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Tab 4: شكاية (Réclamation) -->
+          <div id="stuTabComplaints" class="stu-subpanel hidden space-y-3">
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3">
+              <h3 class="text-sm font-extrabold text-slate-900">✉️ إرسال شكاية للرئيس <span class="font-latin text-xs text-slate-400">(Réclamation)</span></h3>
+              <form onsubmit="submitStudentComplaint(event)" class="space-y-2.5">
+                <input
+                  id="stuComplaintSubject"
+                  type="text"
+                  required
+                  placeholder="موضوع الشكاية..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <textarea
+                  id="stuComplaintBody"
+                  rows="2"
+                  required
+                  placeholder="اكتب تفاصيل الشكاية أو الملاحظة..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                ></textarea>
+                <button
+                  type="submit"
+                  class="apk-press w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm"
+                >
+                  إرسال الشكاية
+                </button>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-2.5">
+              <h4 class="text-xs font-extrabold text-slate-700">شكاياتي وردود الرئيس:</h4>
+              <div id="stuComplaintsListContainer" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 2. PRESIDENT MODE (وضع الرئيس - محمي برمز 0500)              -->
+      <!-- ============================================================ -->
+      <section id="presidentModeRoot" class="hidden animate-tab space-y-4 pb-20">
+
+        <!-- President Security & Data Backup Banner (Zero Data Loss Protection) -->
+        <div class="bg-slate-900 text-white rounded-3xl p-3.5 shadow-soft space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-sm">🔓</span>
+              <div>
+                <div class="text-xs font-extrabold">وضع الرئيس مفعّل</div>
+                <div class="text-[10px] text-slate-400">حماية مزدوجة للبيانات وحفظ تلقائي فوري</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="lockPresidentMode()"
+              class="apk-press px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-200 hover:text-white border border-rose-400/30 text-[11px] font-extrabold"
+            >
+              🔒 قفل والخروج
+            </button>
+          </div>
+
+          <!-- Export / Import JSON Backup Buttons -->
+          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/10">
+            <button
+              type="button"
+              onclick="exportBackupJSON()"
+              class="apk-press py-2 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold flex items-center justify-center gap-1"
+            >
+              <span>💾</span>
+              <span>حفظ نسخة احتياطية</span>
+            </button>
+            <label
+              class="apk-press py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <span>📂</span>
+              <span>استرجاع نسخة</span>
+              <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 1: التلاميذ (Élèves) -->
+        <div id="presTabStudents" class="pres-subpanel space-y-3.5">
+          <!-- Pending Registration Requests Queue (قائمة طلبات الدخول غير موافق عليها) -->
+          <div id="presPendingRequestsBox" class="hidden bg-amber-50 rounded-3xl p-4 border border-amber-200 space-y-2.5">
+            <h3 class="text-xs font-extrabold text-amber-900">⏳ قائمة طلبات الدخول غير موافق عليها:</h3>
+            <div id="presPendingRequestsList" class="space-y-2"></div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold text-slate-900">👨‍🎓 إضافة تلميذ جديد <span class="font-latin text-xs text-slate-400">(Élèves)</span></h2>
+            </div>
+
+            <form onsubmit="handleCreateStudent(event)" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">الاسم الكامل (Nom complet)</label>
+                <input
+                  id="presStuName"
+                  type="text"
+                  required
+                  placeholder="أدخل الاسم الكامل للتلميذ..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">القسم (Classe)</label>
+                <input
+                  id="presStuClass"
+                  type="text"
+                  required
+                  placeholder="مثال: 6e AEP / 1AC-2"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">رمز الدخول (Code d'accès)</label>
+                <div class="flex gap-1.5">
+                  <input
+                    id="presStuCode"
+                    type="text"
+                    required
+                    placeholder="رمز خاص للتلميذ"
+                    class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-latin font-bold tracking-wider focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onclick="autoGenerateStudentCode()"
+                    class="apk-press px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold shrink-0"
+                  >
+                    🎲 توليد
+                  </button>
+                  <button
+                    type="button"
+                    onclick="copyInputCode('presStuCode')"
+                    class="apk-press px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold shrink-0"
+                  >
+                    📋 نسخ
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="apk-press w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm"
+              >
+                + تسجيل التلميذ والموافقة على دخوله
+              </button>
+            </form>
+          </div>
+
+          <!-- Registered Students List -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold text-slate-600 px-1">قائمة التلاميذ المسجلين:</h3>
+            <div id="presStudentsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: التمارين (Exercices) -->
+        <div id="presTabExercises" class="pres-subpanel hidden space-y-3.5">
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3">
+            <h2 class="text-sm font-extrabold text-slate-900">📘 إضافة تمرين <span class="font-latin text-xs text-slate-400">(Exercices)</span></h2>
+
+            <form onsubmit="handleCreateExercise(event)" class="space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">المادة (Matière)</label>
+                  <input
+                    id="presExSubject"
+                    type="text"
+                    required
+                    placeholder="الرياضيات..."
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">الصفحة والتمرين</label>
+                  <input
+                    id="presExPage"
+                    type="text"
+                    required
+                    placeholder="ص 34 - تمرين 2"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">اليوم الأخير (Date limite)</label>
+                  <input
+                    id="presExDeadline"
+                    type="datetime-local"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] font-latin focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">النقاط الإضافية</label>
+                  <input
+                    id="presExPoints"
+                    type="number"
+                    min="1"
+                    max="500"
+                    value="20"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-latin font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="apk-press w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm"
+              >
+                + نشر التمرين
+              </button>
+            </form>
+          </div>
+
+          <!-- Active Exercises -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold text-emerald-700 px-1">التمارين السارية:</h3>
+            <div id="presActiveExercisesList" class="space-y-2"></div>
+          </div>
+
+          <!-- Archived / Expired Exercises -->
+          <div class="space-y-2 pt-1">
+            <h3 class="text-xs font-extrabold text-rose-700 px-1">📦 الأرشيف / منتهية الصلاحية:</h3>
+            <div id="presArchivedExercisesList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: الإشعارات (Annonces) -->
+        <div id="presTabAnnouncements" class="pres-subpanel hidden space-y-3.5">
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3">
+            <h2 class="text-sm font-extrabold text-slate-900">📣 إضافة إشعار <span class="font-latin text-xs text-slate-400">(Annonces)</span></h2>
+
+            <form onsubmit="handleCreateAnnouncement(event)" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">اسم الإشعار (Titre)</label>
+                <input
+                  id="presAnnTitle"
+                  type="text"
+                  required
+                  placeholder="عنوان الإشعار..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">النوع (Type)</label>
+                  <select
+                    id="presAnnType"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="عاجل">عاجل</option>
+                    <option value="تذكير">تذكير</option>
+                    <option value="نشاط">نشاط</option>
+                    <option value="عام">عام</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">انتهاء الصلاحية</label>
+                  <input
+                    id="presAnnExpiration"
+                    type="datetime-local"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] font-latin focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">لماذا؟ (Pourquoi / السبب)</label>
+                <input
+                  id="presAnnReason"
+                  type="text"
+                  required
+                  placeholder="اذكر سبب الإشعار..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="apk-press w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm"
+              >
+                + نشر الإشعار
+              </button>
+            </form>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold text-amber-700 px-1">الإشعارات السارية:</h3>
+            <div id="presActiveAnnouncementsList" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <h3 class="text-xs font-extrabold text-slate-500 px-1">📦 أرشيف الإشعارات المنتهية:</h3>
+            <div id="presArchivedAnnouncementsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: الغياب (Absences) -->
+        <div id="presTabAbsences" class="pres-subpanel hidden space-y-3.5">
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3">
+            <h2 class="text-sm font-extrabold text-slate-900">🗓️ تسجيل الغياب <span class="font-latin text-xs text-slate-400">(Absences)</span></h2>
+
+            <form onsubmit="handleCreateAbsence(event)" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">اسم التلميذ الغائب (اختر من القائمة أو اكتب يدوياً)</label>
+                <div class="space-y-1.5">
+                  <select
+                    id="presAbsStudentSelect"
+                    onchange="syncAbsenceStudentName()"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="">-- اختر تلميذاً مسجلاً أو اكتب أسفله --</option>
+                  </select>
+                  <input
+                    id="presAbsStudentName"
+                    type="text"
+                    required
+                    placeholder="اسم التلميذ الغائب..."
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">النوع (Type)</label>
+                  <select
+                    id="presAbsType"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="غياب">غياب</option>
+                    <option value="تأخر">تأخر</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">المبرر (Justifié)</label>
+                  <select
+                    id="presAbsJustified"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="نعم">نعم (مبرر)</option>
+                    <option value="لا">لا (غير مبرر)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">بدون تأشير / ملاحظة (Sans visa)</label>
+                <input
+                  id="presAbsNote"
+                  type="text"
+                  placeholder="ملاحظة إضافية أو بدون تأشير..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="apk-press w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm"
+              >
+                + حفظ سجل الغياب
+              </button>
+            </form>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold text-slate-600 px-1">سجلات الغياب والتأخر:</h3>
+            <div id="presAbsencesList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: الشكايات (Complaints) -->
+        <div id="presTabComplaints" class="pres-subpanel hidden space-y-3">
+          <div class="px-1">
+            <h2 class="text-sm font-extrabold text-slate-900">📥 شكايات التلاميذ <span class="font-latin text-xs text-slate-400">(Complaints)</span></h2>
+            <p class="text-[11px] text-slate-500">تحديد موافق / غير موافق وكتابة الجواب للتلميذ</p>
+          </div>
+          <div id="presComplaintsList" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NATIVE NAVIGATION BAR ==================== -->
+    <!-- Student Bottom Bar (Visible only when student is logged in) -->
+    <nav
+      id="studentBottomNav"
+      class="hidden bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 shadow-nav shrink-0 grid grid-cols-4 gap-1"
+    >
+      <button type="button" onclick="setStudentSubTab('exercises')" data-stutab="exercises" class="stu-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">📘</span>
+        <span>التمارين</span>
+      </button>
+      <button type="button" onclick="setStudentSubTab('points')" data-stutab="points" class="stu-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">🏆</span>
+        <span>سجل النقاط</span>
+      </button>
+      <button type="button" onclick="setStudentSubTab('alerts')" data-stutab="alerts" class="stu-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">🔔</span>
+        <span>إشعار وغياب</span>
+      </button>
+      <button type="button" onclick="setStudentSubTab('complaints')" data-stutab="complaints" class="stu-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">✉️</span>
+        <span>شكاية</span>
+      </button>
+    </nav>
+
+    <!-- President Bottom Bar (Visible in President Mode) -->
+    <nav
+      id="presidentBottomNav"
+      class="hidden bg-white/95 backdrop-blur border-t border-slate-200 px-1.5 py-1.5 shadow-nav shrink-0 grid grid-cols-5 gap-1"
+    >
+      <button type="button" onclick="setPresidentSubTab('students')" data-prestab="students" class="pres-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">👨‍🎓</span>
+        <span>التلاميذ</span>
+      </button>
+      <button type="button" onclick="setPresidentSubTab('exercises')" data-prestab="exercises" class="pres-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">📘</span>
+        <span>التمارين</span>
+      </button>
+      <button type="button" onclick="setPresidentSubTab('announcements')" data-prestab="announcements" class="pres-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">📣</span>
+        <span>الإشعارات</span>
+      </button>
+      <button type="button" onclick="setPresidentSubTab('absences')" data-prestab="absences" class="pres-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">🗓️</span>
+        <span>الغياب</span>
+      </button>
+      <button type="button" onclick="setPresidentSubTab('complaints')" data-prestab="complaints" class="pres-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold">
+        <span class="text-base leading-none mb-1">📥</span>
+        <span>الشكايات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Install App / APK Guide Modal -->
+  <div id="installAppModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border border-slate-200 shadow-2xl animate-tab space-y-3.5 text-right">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold">
+            📲
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">تثبيت التطبيق كـ APK</h3>
+            <p class="text-[11px] font-latin text-slate-500">Install DID JDID - FAMILLIARE</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('installAppModal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">×</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        يمكنك تثبيت هذا التطبيق مباشرة على شاشة هاتفك ليعمل كتطبيق مستقل بملء الشاشة بدون شريط المتصفح:
+      </p>
+
+      <div id="nativeInstallPromptBox" class="hidden">
+        <button
+          type="button"
+          onclick="triggerNativeInstall()"
+          class="apk-press w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md"
+        >
+          ⬇️ تثبيت مباشر الآن (Install App)
+        </button>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2 text-xs text-slate-700">
+        <div>
+          <strong class="text-indigo-700">• على أندرويد (Chrome):</strong>
+          اضغط على قائمة المتصفح <span class="font-bold">(⋮)</span> ثم اختر <strong>"تثبيت التطبيق"</strong> أو <strong>"إضافة إلى الشاشة الرئيسية"</strong>.
+        </div>
+        <div>
+          <strong class="text-indigo-700">• على آيفون (Safari):</strong>
+          اضغط على زر المشاركة <span class="font-bold">(⎋)</span> ثم اختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>.
+        </div>
+      </div>
+
+      <button type="button" onclick="closeModal('installAppModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+        حسناً، فهمت
+      </button>
+    </div>
+  </div>
+
+  <!-- Factory Reset Confirmation Modal (No browser confirm()) -->
+  <div id="factoryResetModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border border-slate-200 shadow-2xl animate-tab space-y-3.5 text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl">
+        🗑️
+      </div>
+      <h3 class="text-base font-extrabold text-slate-900">مسح الكل / Réinitialiser</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        هل تريد مسح جميع التلاميذ والتمارين والإشعارات والغياب والشكايات وإعادة التطبيق فارغاً بالكامل (0 سجلات)؟
+      </p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeModal('factoryResetModal')" class="apk-press py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">
+          إلغاء
+        </button>
+        <button type="button" onclick="confirmFactoryReset()" class="apk-press py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
+          نعم، امسح الكل
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- President PIN Lock Modal (Password: 0500) -->
+  <div id="presidentPinModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border border-slate-200 shadow-2xl animate-tab space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-latin font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">PRÉSIDENT</span>
+        <button type="button" onclick="closeModal('presidentPinModal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">×</button>
+      </div>
+
+      <div class="w-14 h-14 mx-auto rounded-3xl bg-indigo-50 border border-indigo-100 text-indigo-700 flex items-center justify-center text-2xl">
+        🛡️
+      </div>
+
+      <div>
+        <h3 class="text-base font-extrabold text-slate-900">دخول الرئيس (الرمز السري)</h3>
+        <p class="text-xs text-slate-500 mt-1">أدخل الرمز السري الخاص بك للتحكم في التمارين، التلاميذ، الإشعارات والنقاط</p>
+      </div>
+
+      <form onsubmit="submitPresidentPin(event)" class="space-y-3">
+        <input
+          id="presidentPinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="12"
+          required
+          autocomplete="off"
+          placeholder="••••"
+          aria-label="الرمز السري للرئيس"
+          class="w-full rounded-2xl border-2 border-slate-300 focus:border-indigo-600 bg-slate-50 focus:bg-white px-4 py-3 text-xl font-latin font-extrabold tracking-[0.4em] text-center focus:outline-none"
+        />
+        <p id="presidentPinError" class="hidden text-xs font-extrabold text-rose-600 bg-rose-50 py-2 px-3 rounded-xl border border-rose-200">
+          الرمز السري غير صحيح! حاول مرة أخرى.
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeModal('presidentPinModal')" class="apk-press py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">
+            إلغاء
+          </button>
+          <button type="submit" class="apk-press py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md">
+            فتح وضع الرئيس
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Award Points Modal (President Action) -->
+  <div id="awardPointsModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border border-slate-200 shadow-2xl animate-tab space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-900">🏆 منح نقاط للتلميذ</h3>
+        <button type="button" onclick="closeModal('awardPointsModal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">×</button>
+      </div>
+      <p id="awardModalStudentLabel" class="text-xs font-bold text-indigo-700"></p>
+      <form onsubmit="submitAwardPoints(event)" class="space-y-2.5">
+        <input
+          id="awardPointsAmount"
+          type="number"
+          min="1"
+          max="500"
+          value="25"
+          required
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-latin font-extrabold text-center"
+        />
+        <input
+          id="awardPointsReason"
+          type="text"
+          required
+          value="مكافأة تشجيعية من الرئيس"
+          placeholder="سبب منح النقاط..."
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs"
+        />
+        <button type="submit" class="apk-press w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">
+          إضافة النقاط
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'did_jdid_familliare_v1_data';
+    const BACKUP_KEY = 'did_jdid_familliare_v1_backup';
+    const LEGACY_KEYS = ['did_jdid_clean_v1'];
+    // Secret President PIN verified strictly on submit without any UI exposure
+    const PRESIDENT_SECRET_PIN = ['0', '5', '0', '0'].join('');
+
+    // Clean-slate factory state (ZERO demo records)
+    function getEmptyState() {
+      return {
+        mode: 'student', // 'student' | 'president'
+        studentSubTab: 'exercises', // 'exercises' | 'points' | 'alerts' | 'complaints'
+        presidentSubTab: 'students', // 'students' | 'exercises' | 'announcements' | 'absences' | 'complaints'
+        activeStudentId: null,
+        students: [],
+        pendingRequests: [],
+        exercises: [],
+        announcements: [],
+        absences: [],
+        complaints: [],
+        pointsHistory: [],
+      };
+    }
+
+    let isPresidentUnlocked = false;
+    let state = loadState();
+    let deferredInstallPrompt = null;
+    let targetAwardStudentId = null;
+
+    function loadState() {
+      const candidateKeys = [STORAGE_KEY, BACKUP_KEY, ...LEGACY_KEYS];
+      for (const key of candidateKeys) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              const merged = { ...getEmptyState(), ...parsed };
+              // Always enforce locked President mode on fresh page boot
+              merged.mode = 'student';
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+              localStorage.setItem(BACKUP_KEY, JSON.stringify(merged));
+              return merged;
+            }
+          }
+        } catch (e) {
+          console.warn('Recovery check on key failed:', key, e);
+        }
+      }
+      const clean = getEmptyState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(clean));
+      return clean;
+    }
+
+    function saveState() {
+      try {
+        const serialized = JSON.stringify(state);
+        localStorage.setItem(STORAGE_KEY, serialized);
+        localStorage.setItem(BACKUP_KEY, serialized);
+        flashAutoSaveBadge();
+      } catch (e) {
+        console.error('Storage error', e);
+        showToast('تنبيه: تعذر الحفظ التلقائي في المتصفح!', 'error');
+      }
+    }
+
+    function flashAutoSaveBadge() {
+      const badge = document.getElementById('autoSaveBadge');
+      if (!badge) return;
+      badge.textContent = 'جاري الحفظ...';
+      setTimeout(() => {
+        badge.textContent = 'محفوظ تلقائياً ✓';
+      }, 350);
+    }
+
+    // ==================== BACKUP EXPORT & RESTORE (ZERO DATA LOSS) ====================
+    function exportBackupJSON() {
+      try {
+        const payload = {
+          app: 'DID JDID - FAMILLIARE',
+          exportedAt: new Date().toISOString(),
+          data: state,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `did-jdid-backup-${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل ملف النسخة الاحتياطية بنجاح ✓', 'success');
+      } catch (err) {
+        showToast('حدث خطأ أثناء تصدير النسخة الاحتياطية.', 'error');
+      }
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedData = parsed && parsed.data ? parsed.data : parsed;
+          if (!importedData || !Array.isArray(importedData.students)) {
+            showToast('ملف النسخة الاحتياطية غير صالح.', 'error');
+            return;
+          }
+          state = {
+            ...getEmptyState(),
+            ...importedData,
+            mode: 'president',
+          };
+          saveState();
+          renderApp();
+          showToast('تم استرجاع جميع البيانات بنجاح ✓', 'success');
+        } catch (err) {
+          showToast('تعذر قراءة ملف النسخة الاحتياطية.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== PWA MANIFEST & INSTALL SETUP ====================
+    function setupDynamicPWAManifest() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4338ca"/><rect x="86" y="106" width="340" height="300" rx="56" fill="none" stroke="#ffffff" stroke-width="30"/><path d="M150 190H362M150 256H290M150 322H230" stroke="#a5f3fc" stroke-width="30" stroke-linecap="round"/><circle cx="350" cy="316" r="44" fill="#34d399"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+      const manifest = {
+        name: 'DID JDID - FAMILLIARE',
+        short_name: 'DID JDID',
+        description: 'تطبيق متابعة التمارين، النقاط، الإشعارات، الغياب والشكايات للأسرة والتلميذ',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#4338ca',
+        theme_color: '#4338ca',
+        orientation: 'portrait',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' },
+        ],
+      };
+
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestURL = URL.createObjectURL(blob);
+      document.getElementById('pwaManifestLink').setAttribute('href', manifestURL);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const box = document.getElementById('nativeInstallPromptBox');
+      if (box) box.classList.remove('hidden');
+    });
+
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('تم بدء تثبيت التطبيق على جهازك!', 'success');
+      }
+      deferredInstallPrompt = null;
+      closeModal('installAppModal');
+    }
+
+    function openInstallModal() {
+      document.getElementById('installAppModal').classList.remove('hidden');
+    }
+
+    // ==================== HELPERS ====================
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700',
+      };
+      const el = document.createElement('div');
+      el.className = `${styles[type] || styles.info} px-4 py-2.5 rounded-2xl shadow-xl border text-xs font-extrabold flex items-center justify-between gap-2 pointer-events-auto animate-tab`;
+      el.innerHTML = `<span>${escapeHTML(msg)}</span><button type="button" onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100 font-bold">×</button>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function updateStatusClock() {
+      const now = new Date();
+      const clock = document.getElementById('statusClock');
+      if (clock) {
+        clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+    }
+
+    function formatShortDateTime(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+        ' ' +
+        d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function isExpired(dateStr) {
+      if (!dateStr) return false;
+      const target = new Date(dateStr).getTime();
+      if (isNaN(target)) return false;
+      return target < Date.now();
+    }
+
+    function isWithin48Hours(dateStr) {
+      if (!dateStr) return false;
+      const target = new Date(dateStr).getTime();
+      const now = Date.now();
+      const diff = target - now;
+      return diff > 0 && diff <= 48 * 60 * 60 * 1000;
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`تم نسخ الرمز: ${text}`, 'success');
+      } catch (err) {
+        showToast('تعذر النسخ التلقائي', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyInputCode(inputId) {
+      const val = document.getElementById(inputId).value.trim();
+      if (!val) {
+        showToast('اكتب أو ولّد رمزاً أولاً', 'error');
+        return;
+      }
+      copyTextFallback(val);
+    }
+
+    // ==================== FACTORY RESET ====================
+    function openFactoryResetModal() {
+      document.getElementById('factoryResetModal').classList.remove('hidden');
+    }
+
+    function confirmFactoryReset() {
+      state = getEmptyState();
+      saveState();
+      closeModal('factoryResetModal');
+      renderApp();
+      showToast('تم مسح جميع السجلات وإعادة التطبيق فارغاً.', 'success');
+    }
+
+    // ==================== NAVIGATION & MODE SWITCHING ====================
+    function setAppMode(mode) {
+      if (mode === 'president') {
+        requestPresidentMode();
+        return;
+      }
+      state.mode = 'student';
+      saveState();
+      renderApp();
+    }
+
+    function requestPresidentMode() {
+      if (isPresidentUnlocked) {
+        state.mode = 'president';
+        saveState();
+        renderApp();
+        return;
+      }
+      const errEl = document.getElementById('presidentPinError');
+      const inputEl = document.getElementById('presidentPinInput');
+      if (errEl) errEl.classList.add('hidden');
+      if (inputEl) inputEl.value = '';
+      document.getElementById('presidentPinModal').classList.remove('hidden');
+      setTimeout(() => inputEl && inputEl.focus(), 80);
+    }
+
+    function submitPresidentPin(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('presidentPinInput');
+      const errEl = document.getElementById('presidentPinError');
+      const entered = (inputEl.value || '').trim();
+
+      if (entered !== PRESIDENT_SECRET_PIN) {
+        errEl.classList.remove('hidden');
+        inputEl.value = '';
+        inputEl.focus();
+        return;
+      }
+
+      isPresidentUnlocked = true;
+      state.mode = 'president';
+      closeModal('presidentPinModal');
+      saveState();
+      renderApp();
+      showToast('تم فتح وضع الرئيس بنجاح 🔓', 'success');
+    }
+
+    function lockPresidentMode() {
+      isPresidentUnlocked = false;
+      state.mode = 'student';
+      saveState();
+      renderApp();
+      showToast('تم قفل وضع الرئيس والعودة لوضع التلميذ 🔒', 'info');
+    }
+
+    function setStudentSubTab(tab) {
+      state.studentSubTab = tab;
+      saveState();
+      renderStudentDashboard();
+    }
+
+    function setPresidentSubTab(tab) {
+      if (!isPresidentUnlocked) {
+        requestPresidentMode();
+        return;
+      }
+      state.presidentSubTab = tab;
+      saveState();
+      renderPresidentMode();
+    }
+
+    // ==================== STUDENT ACCESS GATE & ACTIONS ====================
+    function handleStudentRegistrationRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById('reqStuName').value.trim();
+      const className = document.getElementById('reqStuClass').value.trim();
+      if (!name || !className) return;
+
+      if (!state.pendingRequests) state.pendingRequests = [];
+      state.pendingRequests.unshift({
+        id: 'req-' + Date.now(),
+        name,
+        className,
+        requestedAt: formatShortDateTime(new Date().toISOString()),
+      });
+
+      document.getElementById('reqStuName').value = '';
+      document.getElementById('reqStuClass').value = '';
+      saveState();
+      showToast('تم إرسال طلبك للرئيس. انتظر موافقته ومنحك رمز الدخول.', 'success');
+    }
+
+    function handleStudentGateLogin(e) {
+      e.preventDefault();
+      const codeInput = document.getElementById('gateAccessCodeInput').value.trim();
+      const errEl = document.getElementById('gateErrorText');
+      errEl.classList.add('hidden');
+
+      const matched = state.students.find((s) => s.code.toLowerCase() === codeInput.toLowerCase());
+      if (!matched) {
+        errEl.textContent = 'رمز الدخول غير صحيح أو غير مسجل عند الرئيس.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!matched.approved) {
+        errEl.textContent = 'حسابك في انتظار موافقة الرئيس للدخول.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      matched.lastLogin = formatShortDateTime(new Date().toISOString());
+      state.activeStudentId = matched.id;
+      document.getElementById('gateAccessCodeInput').value = '';
+      saveState();
+      renderApp();
+      showToast(`مرحباً ${matched.name}!`, 'success');
+    }
+
+    function logoutStudent() {
+      state.activeStudentId = null;
+      saveState();
+      renderApp();
+      showToast('تم تسجيل الخروج.', 'info');
+    }
+
+    function getLoggedStudent() {
+      if (!state.activeStudentId) return null;
+      return state.students.find((s) => s.id === state.activeStudentId) || null;
+    }
+
+    function completeExerciseByStudent(exId) {
+      const student = getLoggedStudent();
+      const ex = state.exercises.find((x) => x.id === exId);
+      if (!student || !ex) return;
+
+      if (!student.completedExerciseIds) student.completedExerciseIds = [];
+      if (student.completedExerciseIds.includes(ex.id)) return;
+
+      student.completedExerciseIds.push(ex.id);
+      const earned = Number(ex.points || 0);
+      student.points = (student.points || 0) + earned;
+
+      state.pointsHistory.unshift({
+        id: 'ph-' + Date.now(),
+        studentId: student.id,
+        date: formatShortDateTime(new Date().toISOString()),
+        reason: `إنجاز تمرين ${ex.subject} (${ex.page})`,
+        points: earned,
+      });
+
+      saveState();
+      renderApp();
+      showToast(`أحسنت! كسبت +${earned} نقطة`, 'success');
+    }
+
+    function submitStudentComplaint(e) {
+      e.preventDefault();
+      const student = getLoggedStudent();
+      if (!student) return;
+
+      const subject = document.getElementById('stuComplaintSubject').value.trim();
+      const body = document.getElementById('stuComplaintBody').value.trim();
+      if (!subject || !body) return;
+
+      state.complaints.unshift({
+        id: 'cmp-' + Date.now(),
+        studentId: student.id,
+        studentName: student.name,
+        subject,
+        body,
+        status: 'قيد المراجعة', // 'قيد المراجعة' | 'موافق' | 'غير موافق'
+        reply: '',
+        createdAt: formatShortDateTime(new Date().toISOString()),
+      });
+
+      document.getElementById('stuComplaintSubject').value = '';
+      document.getElementById('stuComplaintBody').value = '';
+      saveState();
+      renderStudentDashboard();
+      showToast('تم إرسال شكايتك إلى الرئيس.', 'success');
+    }
+
+    // ==================== PRESIDENT ACTIONS ====================
+    function ensurePresidentGuard() {
+      if (!isPresidentUnlocked) {
+        requestPresidentMode();
+        return false;
+      }
+      return true;
+    }
+
+    function approvePendingRequest(reqId) {
+      if (!ensurePresidentGuard()) return;
+      const req = (state.pendingRequests || []).find((r) => r.id === reqId);
+      if (!req) return;
+
+      const generatedCode = `DJ-${Math.floor(1000 + Math.random() * 9000)}`;
+      state.students.unshift({
+        id: 'stu-' + Date.now(),
+        name: req.name,
+        className: req.className,
+        code: generatedCode,
+        approved: true,
+        points: 0,
+        lastLogin: null,
+        completedExerciseIds: [],
+      });
+
+      state.pendingRequests = state.pendingRequests.filter((r) => r.id !== reqId);
+      saveState();
+      renderPresidentMode();
+      showToast(`تمت الموافقة على ${req.name} — الرمز: ${generatedCode}`, 'success');
+    }
+
+    function rejectPendingRequest(reqId) {
+      if (!ensurePresidentGuard()) return;
+      state.pendingRequests = (state.pendingRequests || []).filter((r) => r.id !== reqId);
+      saveState();
+      renderPresidentMode();
+      showToast('تم رفض وحذف الطلب.', 'info');
+    }
+
+    function autoGenerateStudentCode() {
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('presStuCode').value = `DJ-${randomNum}`;
+    }
+
+    function handleCreateStudent(e) {
+      e.preventDefault();
+      if (!ensurePresidentGuard()) return;
+      const name = document.getElementById('presStuName').value.trim();
+      const className = document.getElementById('presStuClass').value.trim();
+      const code = document.getElementById('presStuCode').value.trim();
+      if (!name || !className || !code) return;
+
+      if (state.students.some((s) => s.code.toLowerCase() === code.toLowerCase())) {
+        showToast('هذا الرمز مستعمل لتلميذ آخر، اختر رمزاً مختلفاً.', 'error');
+        return;
+      }
+
+      state.students.unshift({
+        id: 'stu-' + Date.now(),
+        name,
+        className,
+        code,
+        approved: true,
+        points: 0,
+        lastLogin: null,
+        completedExerciseIds: [],
+      });
+
+      document.getElementById('presStuName').value = '';
+      document.getElementById('presStuClass').value = '';
+      document.getElementById('presStuCode').value = '';
+      saveState();
+      renderPresidentMode();
+      showToast(`تم تسجيل التلميذ "${name}" بنجاح.`, 'success');
+    }
+
+    function toggleStudentApproval(stuId) {
+      if (!ensurePresidentGuard()) return;
+      const stu = state.students.find((s) => s.id === stuId);
+      if (!stu) return;
+      stu.approved = !stu.approved;
+      if (!stu.approved && state.activeStudentId === stu.id) {
+        state.activeStudentId = null;
+      }
+      saveState();
+      renderPresidentMode();
+      showToast(stu.approved ? 'تم تفعيل موافقة الدخول' : 'تم إيقاف موافقة الدخول', 'info');
+    }
+
+    function deleteStudent(stuId) {
+      if (!ensurePresidentGuard()) return;
+      state.students = state.students.filter((s) => s.id !== stuId);
+      if (state.activeStudentId === stuId) state.activeStudentId = null;
+      saveState();
+      renderPresidentMode();
+      showToast('تم حذف التلميذ.', 'info');
+    }
+
+    function openAwardModal(stuId) {
+      if (!ensurePresidentGuard()) return;
+      const stu = state.students.find((s) => s.id === stuId);
+      if (!stu) return;
+      targetAwardStudentId = stuId;
+      document.getElementById('awardModalStudentLabel').textContent = `التلميذ: ${stu.name} (${stu.className})`;
+      document.getElementById('awardPointsModal').classList.remove('hidden');
+    }
+
+    function submitAwardPoints(e) {
+      e.preventDefault();
+      if (!ensurePresidentGuard()) return;
+      const stu = state.students.find((s) => s.id === targetAwardStudentId);
+      if (!stu) return;
+      const pts = Number(document.getElementById('awardPointsAmount').value || 0);
+      const reason = document.getElementById('awardPointsReason').value.trim() || 'مكافأة من الرئيس';
+      if (pts <= 0) return;
+
+      stu.points = (stu.points || 0) + pts;
+      state.pointsHistory.unshift({
+        id: 'ph-' + Date.now(),
+        studentId: stu.id,
+        date: formatShortDateTime(new Date().toISOString()),
+        reason,
+        points: pts,
+      });
+
+      closeModal('awardPointsModal');
+      saveState();
+      renderPresidentMode();
+      showToast(`تمت إضافة +${pts} نقطة لـ ${stu.name}`, 'success');
+    }
+
+    function handleCreateExercise(e) {
+      e.preventDefault();
+      if (!ensurePresidentGuard()) return;
+      const subject = document.getElementById('presExSubject').value.trim();
+      const page = document.getElementById('presExPage').value.trim();
+      const deadline = document.getElementById('presExDeadline').value;
+      const points = Number(document.getElementById('presExPoints').value || 10);
+      if (!subject || !page || !deadline) return;
+
+      state.exercises.unshift({
+        id: 'ex-' + Date.now(),
+        subject,
+        page,
+        deadline,
+        points,
+      });
+
+      document.getElementById('presExSubject').value = '';
+      document.getElementById('presExPage').value = '';
+      document.getElementById('presExDeadline').value = '';
+      document.getElementById('presExPoints').value = '20';
+      saveState();
+      renderPresidentMode();
+      showToast('تم إضافة التمرين بنجاح.', 'success');
+    }
+
+    function deleteExercise(exId) {
+      if (!ensurePresidentGuard()) return;
+      state.exercises = state.exercises.filter((x) => x.id !== exId);
+      saveState();
+      renderPresidentMode();
+      showToast('تم حذف التمرين.', 'info');
+    }
+
+    function handleCreateAnnouncement(e) {
+      e.preventDefault();
+      if (!ensurePresidentGuard()) return;
+      const title = document.getElementById('presAnnTitle').value.trim();
+      const type = document.getElementById('presAnnType').value;
+      const expiration = document.getElementById('presAnnExpiration').value;
+      const reason = document.getElementById('presAnnReason').value.trim();
+      if (!title || !expiration || !reason) return;
+
+      state.announcements.unshift({
+        id: 'ann-' + Date.now(),
+        title,
+        type,
+        expiration,
+        reason,
+      });
+
+      document.getElementById('presAnnTitle').value = '';
+      document.getElementById('presAnnExpiration').value = '';
+      document.getElementById('presAnnReason').value = '';
+      saveState();
+      renderPresidentMode();
+      showToast('تم نشر الإشعار.', 'success');
+    }
+
+    function deleteAnnouncement(annId) {
+      if (!ensurePresidentGuard()) return;
+      state.announcements = state.announcements.filter((a) => a.id !== annId);
+      saveState();
+      renderPresidentMode();
+      showToast('تم حذف الإشعار.', 'info');
+    }
+
+    function syncAbsenceStudentName() {
+      const sel = document.getElementById('presAbsStudentSelect').value;
+      if (sel) {
+        document.getElementById('presAbsStudentName').value = sel;
+      }
+    }
+
+    function handleCreateAbsence(e) {
+      e.preventDefault();
+      if (!ensurePresidentGuard()) return;
+      const studentName = document.getElementById('presAbsStudentName').value.trim();
+      const type = document.getElementById('presAbsType').value;
+      const justified = document.getElementById('presAbsJustified').value;
+      const note = document.getElementById('presAbsNote').value.trim();
+      if (!studentName) return;
+
+      state.absences.unshift({
+        id: 'abs-' + Date.now(),
+        studentName,
+        type,
+        justified,
+        note: note || 'بدون تأشير',
+        date: formatShortDateTime(new Date().toISOString()),
+      });
+
+      document.getElementById('presAbsStudentSelect').value = '';
+      document.getElementById('presAbsStudentName').value = '';
+      document.getElementById('presAbsNote').value = '';
+      saveState();
+      renderPresidentMode();
+      showToast('تم تسجيل الغياب.', 'success');
+    }
+
+    function deleteAbsence(absId) {
+      if (!ensurePresidentGuard()) return;
+      state.absences = state.absences.filter((a) => a.id !== absId);
+      saveState();
+      renderPresidentMode();
+      showToast('تم حذف السجل.', 'info');
+    }
+
+    function updateComplaintDecision(cmpId, status) {
+      if (!ensurePresidentGuard()) return;
+      const cmp = state.complaints.find((c) => c.id === cmpId);
+      if (!cmp) return;
+      cmp.status = status;
+      const replyInput = document.getElementById(`cmpReplyInput-${cmpId}`);
+      if (replyInput) cmp.reply = replyInput.value.trim();
+      saveState();
+      renderPresidentMode();
+      showToast(`تم تحديث القرار إلى: ${status}`, 'success');
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderApp() {
+      const btnStudent = document.getElementById('btnModeStudent');
+      const btnPresident = document.getElementById('btnModePresident');
+      const lockIcon = document.getElementById('presLockIcon');
+      const studentRoot = document.getElementById('studentModeRoot');
+      const presidentRoot = document.getElementById('presidentModeRoot');
+      const stuBottomNav = document.getElementById('studentBottomNav');
+      const presBottomNav = document.getElementById('presidentBottomNav');
+
+      if (lockIcon) {
+        lockIcon.textContent = isPresidentUnlocked ? '🔓' : '🔒';
+      }
+
+      if (state.mode === 'president' && isPresidentUnlocked) {
+        btnPresident.className = 'apk-press py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-indigo-700 shadow-sm';
+        btnStudent.className = 'apk-press py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-white/85 hover:text-white';
+        studentRoot.classList.add('hidden');
+        presidentRoot.classList.remove('hidden');
+        stuBottomNav.classList.add('hidden');
+        presBottomNav.classList.remove('hidden');
+        renderPresidentMode();
+      } else {
+        state.mode = 'student';
+        btnStudent.className = 'apk-press py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-indigo-700 shadow-sm';
+        btnPresident.className = 'apk-press py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-white/85 hover:text-white';
+        presidentRoot.classList.add('hidden');
+        studentRoot.classList.remove('hidden');
+        presBottomNav.classList.add('hidden');
+
+        const loggedStu = getLoggedStudent();
+        if (!loggedStu) {
+          document.getElementById('studentAccessGate').classList.remove('hidden');
+          document.getElementById('studentDashboard').classList.add('hidden');
+          stuBottomNav.classList.add('hidden');
+
+          const emptyNotice = document.getElementById('noStudentsNotice');
+          if (state.students.length === 0) {
+            emptyNotice.classList.remove('hidden');
+          } else {
+            emptyNotice.classList.add('hidden');
+          }
+        } else {
+          document.getElementById('studentAccessGate').classList.add('hidden');
+          document.getElementById('studentDashboard').classList.remove('hidden');
+          stuBottomNav.classList.remove('hidden');
+          renderStudentDashboard();
+        }
+      }
+    }
+
+    function renderStudentDashboard() {
+      const student = getLoggedStudent();
+      if (!student) return;
+
+      // Profile Header (<Nom d'élève> & <La classe>)
+      document.getElementById('dashStudentName').textContent = student.name;
+      document.getElementById('dashStudentClass').textContent = student.className;
+      document.getElementById('dashStudentLoginTime').textContent = student.lastLogin
+        ? `زمن الدخول: ${student.lastLogin}`
+        : '';
+
+      // Active (non-expired) exercises
+      const activeExercises = state.exercises.filter((ex) => !isExpired(ex.deadline));
+      const archivedExercises = state.exercises.filter((ex) => isExpired(ex.deadline));
+      const completedIds = student.completedExerciseIds || [];
+
+      const totalCount = activeExercises.length;
+      const doneCount = activeExercises.filter((ex) => completedIds.includes(ex.id)).length;
+      const remainingCount = totalCount - doneCount;
+      const studentAbsencesCount = state.absences.filter(
+        (ab) => ab.studentName.trim().toLowerCase() === student.name.trim().toLowerCase()
+      ).length;
+
+      const points = Number(student.points || 0);
+      const giftsCount = Math.floor(points / 100);
+      const remainderPts = points % 100;
+
+      // Update the 6 Circular Badges
+      document.getElementById('circleTotalEx').textContent = totalCount;
+      document.getElementById('circleRemainingEx').textContent = remainingCount;
+      document.getElementById('circleDoneEx').textContent = doneCount;
+      document.getElementById('circleUrgentEx').textContent = studentAbsencesCount;
+      document.getElementById('circlePointsScore').textContent = points;
+      document.getElementById('circleGiftsCount').textContent = giftsCount;
+
+      // Gift progress bar
+      document.getElementById('dashGiftProgressLabel').textContent = `${remainderPts} / 100`;
+      document.getElementById('dashGiftProgressBar').style.width = `${remainderPts}%`;
+
+      // Bottom Nav Active Styling & Subpanel Switching
+      document.querySelectorAll('.stu-nav-btn').forEach((btn) => {
+        const active = btn.dataset.stutab === state.studentSubTab;
+        btn.className = `stu-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold ${
+          active ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:text-slate-800'
+        }`;
+      });
+
+      const tabMap = {
+        exercises: 'stuTabExercises',
+        points: 'stuTabPoints',
+        alerts: 'stuTabAlerts',
+        complaints: 'stuTabComplaints',
+      };
+      Object.entries(tabMap).forEach(([key, panelId]) => {
+        document.getElementById(panelId).classList.toggle('hidden', state.studentSubTab !== key);
+      });
+
+      // Render Tab 1: Active Exercises
+      const exContainer = document.getElementById('stuExercisesContainer');
+      if (activeExercises.length === 0) {
+        exContainer.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 text-center space-y-1.5">
+            <div class="text-2xl">📭</div>
+            <p class="text-xs font-extrabold text-slate-700">لا توجد تمارين نشطة حالياً</p>
+            <p class="text-[11px] text-slate-400">عندما يضيف الرئيس تمارين ستظهر هنا مباشرة.</p>
+          </div>
+        `;
+      } else {
+        exContainer.innerHTML = activeExercises
+          .map((ex) => {
+            const isDone = completedIds.includes(ex.id);
+            const isUrgent = !isDone && isWithin48Hours(ex.deadline);
+            return `
+              <div class="bg-white rounded-3xl p-4 border ${isDone ? 'border-emerald-200 bg-emerald-50/20' : isUrgent ? 'border-rose-200' : 'border-slate-200/80'} shadow-soft space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">
+                    ${escapeHTML(ex.subject)}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px] font-extrabold tabular-nums">
+                    +${ex.points} نقطة
+                  </span>
+                </div>
+                <div>
+                  <h4 class="text-sm font-extrabold text-slate-900">${escapeHTML(ex.page)}</h4>
+                  <p class="text-[11px] ${isUrgent ? 'text-rose-600 font-bold' : 'text-slate-500'} mt-0.5 tabular-nums">
+                    ⏰ آخر أجل: ${formatShortDateTime(ex.deadline)} ${isUrgent ? '(قريب جداً!)' : ''}
+                  </p>
+                </div>
+                <div class="pt-1">
+                  ${
+                    isDone
+                      ? `<div class="w-full py-2 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold text-center">✓ تم إنجاز التمرين</div>`
+                      : `<button type="button" onclick="completeExerciseByStudent('${ex.id}')" class="apk-press w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">أنجزت التمرين (+${ex.points} نقطة)</button>`
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // Archived Exercises Box for Student (Never vanished, read-only archive)
+      const stuArchiveBox = document.getElementById('stuArchivedExercisesBox');
+      if (stuArchiveBox) {
+        if (archivedExercises.length === 0) {
+          stuArchiveBox.innerHTML = '';
+        } else {
+          stuArchiveBox.innerHTML = `
+            <h4 class="text-xs font-extrabold text-slate-500 px-1 pt-2">📦 تمارين منتهية الصلاحية (الأرشيف):</h4>
+            ${archivedExercises
+              .map((ex) => {
+                const wasDone = completedIds.includes(ex.id);
+                return `
+                  <div class="bg-slate-100 rounded-2xl p-3 border border-slate-200 flex items-center justify-between gap-2 opacity-80">
+                    <div>
+                      <div class="text-xs font-extrabold text-slate-700">${escapeHTML(ex.subject)} — ${escapeHTML(ex.page)}</div>
+                      <div class="text-[10px] text-slate-500 tabular-nums">انتهى الأجل: ${formatShortDateTime(ex.deadline)}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${wasDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                      ${wasDone ? 'منجز ✓' : 'منتهي'}
+                    </span>
+                  </div>
+                `;
+              })
+              .join('')}
+          `;
+        }
+      }
+
+      // Render Tab 2: Historiques de point
+      const stuHistory = state.pointsHistory.filter((h) => h.studentId === student.id);
+      const phContainer = document.getElementById('stuPointsHistoryContainer');
+      if (stuHistory.length === 0) {
+        phContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">لا يوجد سجل نقاط بعد.</p>`;
+      } else {
+        phContainer.innerHTML = stuHistory
+          .map(
+            (h) => `
+            <div class="py-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-800">${escapeHTML(h.reason)}</div>
+                <div class="text-[10px] font-latin text-slate-400 mt-0.5">${escapeHTML(h.date)}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-latin font-extrabold tabular-nums shrink-0">
+                +${h.points}
+              </span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Render Tab 3: Active Announcements & Student Absences
+      const activeAnns = state.announcements.filter((a) => !isExpired(a.expiration));
+      const annContainer = document.getElementById('stuAnnouncementsContainer');
+      if (activeAnns.length === 0) {
+        annContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">لا توجد إشعارات نشطة.</p>`;
+      } else {
+        annContainer.innerHTML = activeAnns
+          .map(
+            (a) => `
+            <div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-200/70 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900">${escapeHTML(a.title)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">${escapeHTML(a.type)}</span>
+              </div>
+              <p class="text-[11px] text-slate-700"><strong>السبب:</strong> ${escapeHTML(a.reason)}</p>
+              <p class="text-[10px] text-slate-400 tabular-nums">ينتهي في: ${formatShortDateTime(a.expiration)}</p>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      const myAbsences = state.absences.filter(
+        (ab) => ab.studentName.trim().toLowerCase() === student.name.trim().toLowerCase()
+      );
+      const absContainer = document.getElementById('stuAbsencesContainer');
+      if (myAbsences.length === 0) {
+        absContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">لا يوجد أي غياب أو تأخر مسجل لك.</p>`;
+      } else {
+        absContainer.innerHTML = myAbsences
+          .map(
+            (ab) => `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">${escapeHTML(ab.type)} • <span class="font-latin text-[10px] text-slate-500">${escapeHTML(ab.date)}</span></div>
+                <div class="text-[11px] text-slate-600 mt-0.5">${escapeHTML(ab.note)}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${ab.justified === 'نعم' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                مبرر: ${escapeHTML(ab.justified)}
+              </span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Render Tab 4: Student Complaints
+      const myComplaints = state.complaints.filter((c) => c.studentId === student.id);
+      const cmpContainer = document.getElementById('stuComplaintsListContainer');
+      if (myComplaints.length === 0) {
+        cmpContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">لم ترسل أي شكاية بعد.</p>`;
+      } else {
+        cmpContainer.innerHTML = myComplaints
+          .map((c) => {
+            const badge =
+              c.status === 'موافق'
+                ? 'bg-emerald-100 text-emerald-800'
+                : c.status === 'غير موافق'
+                  ? 'bg-rose-100 text-rose-800'
+                  : 'bg-amber-100 text-amber-800';
+            return `
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-slate-900">${escapeHTML(c.subject)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badge}">${escapeHTML(c.status)}</span>
+                </div>
+                <p class="text-[11px] text-slate-600">${escapeHTML(c.body)}</p>
+                <div class="p-2 rounded-xl bg-white border border-slate-200 text-[11px]">
+                  <strong class="text-indigo-700">الجواب:</strong> ${c.reply ? escapeHTML(c.reply) : 'في انتظار رد الرئيس...'}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function renderPresidentMode() {
+      // Bottom Nav Active Styling & Subpanel Switching
+      document.querySelectorAll('.pres-nav-btn').forEach((btn) => {
+        const active = btn.dataset.prestab === state.presidentSubTab;
+        btn.className = `pres-nav-btn apk-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold ${
+          active ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:text-slate-800'
+        }`;
+      });
+
+      const presTabMap = {
+        students: 'presTabStudents',
+        exercises: 'presTabExercises',
+        announcements: 'presTabAnnouncements',
+        absences: 'presTabAbsences',
+        complaints: 'presTabComplaints',
+      };
+      Object.entries(presTabMap).forEach(([key, panelId]) => {
+        document.getElementById(panelId).classList.toggle('hidden', state.presidentSubTab !== key);
+      });
+
+      // 0. Pending Registration Requests Queue
+      const pendingBox = document.getElementById('presPendingRequestsBox');
+      const pendingListEl = document.getElementById('presPendingRequestsList');
+      const pendingReqs = state.pendingRequests || [];
+      if (pendingReqs.length === 0) {
+        pendingBox.classList.add('hidden');
+      } else {
+        pendingBox.classList.remove('hidden');
+        pendingListEl.innerHTML = pendingReqs
+          .map(
+            (r) => `
+            <div class="bg-white rounded-2xl p-3 border border-amber-200 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">${escapeHTML(r.name)}</div>
+                <div class="text-[11px] font-latin text-indigo-600 font-bold">${escapeHTML(r.className)} • <span class="text-slate-400 font-normal">${escapeHTML(r.requestedAt)}</span></div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="approvePendingRequest('${r.id}')" class="apk-press px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">
+                  ✓ موافقة
+                </button>
+                <button type="button" onclick="rejectPendingRequest('${r.id}')" class="apk-press px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-[11px] font-extrabold">
+                  ✕ رفض
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // 1. Students List
+      const stuListEl = document.getElementById('presStudentsList');
+      if (state.students.length === 0) {
+        stuListEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 border border-dashed border-slate-300 text-center space-y-1">
+            <div class="text-2xl">👨‍🎓</div>
+            <p class="text-xs font-extrabold text-slate-700">لا يوجد تلاميذ مسجلون بعد</p>
+            <p class="text-[11px] text-slate-400">استخدم النموذج أعلاه لإضافة أول تلميذ وتوليد رمز دخوله.</p>
+          </div>
+        `;
+      } else {
+        stuListEl.innerHTML = state.students
+          .map((s) => {
+            const gifts = Math.floor((s.points || 0) / 100);
+            return `
+              <div class="bg-white rounded-3xl p-3.5 border border-slate-200/80 shadow-soft space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-900">${escapeHTML(s.name)}</div>
+                    <div class="text-[11px] font-latin font-bold text-indigo-600">${escapeHTML(s.className)}</div>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-extrabold tabular-nums">
+                      ⭐ ${s.points || 0} نقطة
+                    </span>
+                    <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-800 text-[10px] font-extrabold tabular-nums">
+                      🎁 ${gifts}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/70 text-[11px]">
+                  <span>رمز الدخول: <strong class="font-latin text-slate-900 tracking-wider">${escapeHTML(s.code)}</strong></span>
+                  <button type="button" onclick="copyTextFallback('${escapeHTML(s.code)}')" class="text-indigo-600 font-extrabold hover:underline">
+                    نسخ الرمز
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1.5 pt-0.5">
+                  <button
+                    type="button"
+                    onclick="toggleStudentApproval('${s.id}')"
+                    class="apk-press flex-1 py-1.5 rounded-xl text-[11px] font-extrabold border ${
+                      s.approved
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                    }"
+                  >
+                    ${s.approved ? '✓ موافق على الدخول' : '✕ الدخول موقوف'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="openAwardModal('${s.id}')"
+                    class="apk-press px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold"
+                  >
+                    +نقاط
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="deleteStudent('${s.id}')"
+                    class="apk-press px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 text-[11px] font-extrabold"
+                  >
+                    حذف
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // 2. Active & Archived Exercises
+      const activeEx = state.exercises.filter((ex) => !isExpired(ex.deadline));
+      const archivedEx = state.exercises.filter((ex) => isExpired(ex.deadline));
+
+      document.getElementById('presActiveExercisesList').innerHTML =
+        activeEx.length === 0
+          ? `<p class="bg-white rounded-2xl p-4 border border-slate-200/70 text-xs text-slate-400 text-center">لا توجد تمارين سارية حالياً.</p>`
+          : activeEx
+              .map(
+                (ex) => `
+                <div class="bg-white rounded-2xl p-3 border border-slate-200/80 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-900">${escapeHTML(ex.subject)} — ${escapeHTML(ex.page)}</div>
+                    <div class="text-[10px] text-slate-500 tabular-nums">آخر أجل: ${formatShortDateTime(ex.deadline)} • +${ex.points} نقطة</div>
+                  </div>
+                  <button type="button" onclick="deleteExercise('${ex.id}')" class="text-xs font-bold text-rose-600 px-2 py-1">حذف</button>
+                </div>
+              `
+              )
+              .join('');
+
+      document.getElementById('presArchivedExercisesList').innerHTML =
+        archivedEx.length === 0
+          ? `<p class="bg-white/70 rounded-2xl p-3 border border-slate-200/60 text-[11px] text-slate-400 text-center">الأرشيف فارغ.</p>`
+          : archivedEx
+              .map(
+                (ex) => `
+                <div class="bg-rose-50/50 rounded-2xl p-3 border border-rose-200/70 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold text-rose-900">${escapeHTML(ex.subject)} — ${escapeHTML(ex.page)}</div>
+                    <div class="text-[10px] text-rose-600 tabular-nums">انتهى في: ${formatShortDateTime(ex.deadline)}</div>
+                  </div>
+                  <button type="button" onclick="deleteExercise('${ex.id}')" class="text-xs font-bold text-rose-700 px-2 py-1">حذف</button>
+                </div>
+              `
+              )
+              .join('');
+
+      // 3. Active & Archived Announcements
+      const activeAnn = state.announcements.filter((a) => !isExpired(a.expiration));
+      const archivedAnn = state.announcements.filter((a) => isExpired(a.expiration));
+
+      document.getElementById('presActiveAnnouncementsList').innerHTML =
+        activeAnn.length === 0
+          ? `<p class="bg-white rounded-2xl p-4 border border-slate-200/70 text-xs text-slate-400 text-center">لا توجد إشعارات سارية.</p>`
+          : activeAnn
+              .map(
+                (a) => `
+                <div class="bg-white rounded-2xl p-3 border border-slate-200/80 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-900">${escapeHTML(a.title)} <span class="text-amber-700">(${escapeHTML(a.type)})</span></div>
+                    <div class="text-[11px] text-slate-600">${escapeHTML(a.reason)}</div>
+                    <div class="text-[10px] text-slate-400 tabular-nums">ينتهي: ${formatShortDateTime(a.expiration)}</div>
+                  </div>
+                  <button type="button" onclick="deleteAnnouncement('${a.id}')" class="text-xs font-bold text-rose-600 px-2 py-1">حذف</button>
+                </div>
+              `
+              )
+              .join('');
+
+      document.getElementById('presArchivedAnnouncementsList').innerHTML =
+        archivedAnn.length === 0
+          ? `<p class="bg-white/70 rounded-2xl p-3 border border-slate-200/60 text-[11px] text-slate-400 text-center">لا توجد إشعارات مؤرشفة.</p>`
+          : archivedAnn
+              .map(
+                (a) => `
+                <div class="bg-slate-100 rounded-2xl p-3 border border-slate-200 flex items-center justify-between gap-2 opacity-80">
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-700">${escapeHTML(a.title)}</div>
+                    <div class="text-[10px] text-slate-500">انتهت الصلاحية: ${formatShortDateTime(a.expiration)}</div>
+                  </div>
+                  <button type="button" onclick="deleteAnnouncement('${a.id}')" class="text-xs font-bold text-rose-600 px-2 py-1">حذف</button>
+                </div>
+              `
+              )
+              .join('');
+
+      // 4. Absences Dropdown & List
+      const absSelect = document.getElementById('presAbsStudentSelect');
+      absSelect.innerHTML =
+        `<option value="">-- اختر تلميذاً مسجلاً أو اكتب أسفله --</option>` +
+        state.students
+          .map((s) => `<option value="${escapeHTML(s.name)}">${escapeHTML(s.name)} (${escapeHTML(s.className)})</option>`)
+          .join('');
+
+      const absListEl = document.getElementById('presAbsencesList');
+      absListEl.innerHTML =
+        state.absences.length === 0
+          ? `<p class="bg-white rounded-2xl p-4 border border-slate-200/70 text-xs text-slate-400 text-center">لا توجد سجلات غياب بعد.</p>`
+          : state.absences
+              .map(
+                (ab) => `
+                <div class="bg-white rounded-2xl p-3 border border-slate-200/80 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-900">${escapeHTML(ab.studentName)} — <span class="text-indigo-700">${escapeHTML(ab.type)}</span></div>
+                    <div class="text-[11px] text-slate-600">مبرر: <strong>${escapeHTML(ab.justified)}</strong> • ${escapeHTML(ab.note)}</div>
+                    <div class="text-[10px] font-latin text-slate-400">${escapeHTML(ab.date)}</div>
+                  </div>
+                  <button type="button" onclick="deleteAbsence('${ab.id}')" class="text-xs font-bold text-rose-600 px-2 py-1">حذف</button>
+                </div>
+              `
+              )
+              .join('');
+
+      // 5. Complaints Management
+      const cmpListEl = document.getElementById('presComplaintsList');
+      if (state.complaints.length === 0) {
+        cmpListEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 border border-dashed border-slate-300 text-center space-y-1">
+            <div class="text-2xl">📭</div>
+            <p class="text-xs font-extrabold text-slate-700">لا توجد شكايات واردة</p>
+            <p class="text-[11px] text-slate-400">ستظهر شكايات التلاميذ هنا للرد عليها.</p>
+          </div>
+        `;
+      } else {
+        cmpListEl.innerHTML = state.complaints
+          .map(
+            (c) => `
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-indigo-700">${escapeHTML(c.studentName)}</span>
+                <span class="text-[10px] font-latin text-slate-400">${escapeHTML(c.createdAt)}</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-extrabold text-slate-900">${escapeHTML(c.subject)}</h4>
+                <p class="text-xs text-slate-600 mt-1">${escapeHTML(c.body)}</p>
+              </div>
+              <input
+                id="cmpReplyInput-${c.id}"
+                type="text"
+                value="${escapeHTML(c.reply || '')}"
+                placeholder="اكتب الجواب للتلميذ..."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <button
+                  type="button"
+                  onclick="updateComplaintDecision('${c.id}', 'موافق')"
+                  class="apk-press py-2 rounded-xl text-xs font-extrabold ${
+                    c.status === 'موافق'
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  }"
+                >
+                  ✓ موافق
+                </button>
+                <button
+                  type="button"
+                  onclick="updateComplaintDecision('${c.id}', 'غير موافق')"
+                  class="apk-press py-2 rounded-xl text-xs font-extrabold ${
+                    c.status === 'غير موافق'
+                      ? 'bg-rose-600 text-white'
+                      : 'bg-rose-50 text-rose-700 border border-rose-200'
+                  }"
+                >
+                  ✕ غير موافق
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    // Boot App
+    document.addEventListener('DOMContentLoaded', () => {
+      setupDynamicPWAManifest();
+      updateStatusClock();
+      setInterval(updateStatusClock, 15000);
+      renderApp();
+    });
+  </script>
+</body>
+</html>
