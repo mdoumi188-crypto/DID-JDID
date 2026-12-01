@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فحص وتحضير ملف</title>
+</head>
+<body>
+  <h2>اختيار ملف آمن (صور فقط - حتى 2MB)</h2>
+
+  <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+  <p id="status"></p>
+  <img id="preview" alt="معاينة الصورة" style="max-width: 300px; display: none;">
+  <br><br>
+  <a id="downloadLink" style="display: none;">تحميل الملف باسم آمن</a>
+
+  <script>
+    const allowedTypes = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp'
+    };
+    const maxSize = 2 * 1024 * 1024; // 2 MB
+
+    const input = document.getElementById('fileInput');
+    const status = document.getElementById('status');
+    const preview = document.getElementById('preview');
+    const downloadLink = document.getElementById('downloadLink');
+
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      preview.style.display = 'none';
+      downloadLink.style.display = 'none';
+
+      if (!file) return;
+
+      if (!allowedTypes[file.type]) {
+        status.textContent = 'النوع غير مسموح. اختر فقط JPG أو PNG أو WEBP.';
+        input.value = '';
+        return;
+      }
+
+      if (file.size <= 0 || file.size > maxSize) {
+        status.textContent = 'حجم الملف خاصو يكون أقل من 2MB.';
+        input.value = '';
+        return;
+      }
+
+      const randomBytes = crypto.getRandomValues(new Uint8Array(12));
+      const safeHex = Array.from(randomBytes, b => b.toString(16).padStart(2, '0')).join('');
+      const safeName = `${safeHex}.${allowedTypes[file.type]}`;
+      const objectUrl = URL.createObjectURL(file);
+
+      preview.src = objectUrl;
+      preview.style.display = 'block';
+
+      downloadLink.href = objectUrl;
+      downloadLink.download = safeName;
+      downloadLink.textContent = `تحميل ${safeName}`;
+      downloadLink.style.display = 'inline';
+
+      status.textContent = `الملف مقبول وجاهز: ${safeName}`;
+    });
+  </script>
+</body>
+</html>
